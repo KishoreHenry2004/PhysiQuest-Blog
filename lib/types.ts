@@ -37,3 +37,20 @@ export type Comment = {
   createdAt: string;
   status: "visible" | "pending" | "hidden";
 };
+
+export type ScienceCalendarEvent = {
+  date: string;
+  title: string;
+  year: number;
+  description: string;
+};
+
+export type QuizQuestion = {
+  id: string;
+  week_id: number;
+  is_active: boolean;
+  prompt: string;
+  choices: string[];
+  correctIndex: number;
+  explanation: string;
+};

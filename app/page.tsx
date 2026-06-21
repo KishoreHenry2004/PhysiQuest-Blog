@@ -2,6 +2,7 @@ import Link from "next/link";
 import { ArrowRight, Telescope } from "lucide-react";
 import { NewsletterForm } from "@/components/NewsletterForm";
 import { PostCard } from "@/components/PostCard";
+import { TodayInScience } from "@/components/TodayInScience";
 import { TopicPill } from "@/components/TopicPill";
 import { categories, posts } from "@/lib/content";
 
@@ -69,6 +70,8 @@ export default function HomePage() {
           ))}
         </div>
       </section>
+
+      <TodayInScience />
 
       <section className="newsletter-panel" aria-label="Newsletter">
         <NewsletterForm />

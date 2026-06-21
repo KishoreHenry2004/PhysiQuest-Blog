@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { BookOpen, Search, ShieldCheck, UserCircle } from "lucide-react";
+import { BookOpen, CalendarDays, HelpCircle, Search, ShieldCheck, UserCircle } from "lucide-react";
 
 export function Header() {
   return (
@@ -20,11 +20,19 @@ export function Header() {
           <Search aria-hidden="true" />
           Search
         </Link>
+        <Link href="/quiz">
+          <HelpCircle aria-hidden="true" />
+          Quiz
+        </Link>
+        <Link href="/calendar">
+          <CalendarDays aria-hidden="true" />
+          Calendar
+        </Link>
         <Link href="/saved">
           <UserCircle aria-hidden="true" />
           Saved
         </Link>
-        <Link href="/admin">
+        <Link href="/admin/login">
           <ShieldCheck aria-hidden="true" />
           Admin
         </Link>

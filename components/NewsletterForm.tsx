@@ -7,15 +7,17 @@ export function NewsletterForm() {
   const [email, setEmail] = useState("");
   const [message, setMessage] = useState("");
 
-  function handleSubmit(event: React.FormEvent<HTMLFormElement>) {
+  async function handleSubmit(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    const subscribers = JSON.parse(localStorage.getItem("physiquest-newsletter") || "[]");
-    localStorage.setItem(
-      "physiquest-newsletter",
-      JSON.stringify(Array.from(new Set([...subscribers, email])))
-    );
-    setEmail("");
-    setMessage("You are on the PhysiQuest reading list.");
+    setMessage("Submitting...");
+    const response = await fetch("/api/subscribe", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ email })
+    });
+    const payload = await response.json();
+    setMessage(payload.message || "Subscription request received.");
+    if (response.ok) setEmail("");
   }
 
   return (
@@ -29,6 +31,7 @@ export function NewsletterForm() {
           value={email}
           onChange={(event) => setEmail(event.target.value)}
           placeholder="reader@example.com"
+          pattern="^[^@\s]+@[^@\s]+\.[^@\s]+$"
           required
         />
         <button type="submit">Join</button>
